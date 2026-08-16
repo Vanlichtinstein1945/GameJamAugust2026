@@ -1,0 +1,34 @@
+# Godot 4+ specific ignores
+.godot/
+
+# Godot 3 specific ignores
+.import/
+
+# Exported builds
+*.exe
+*.pck
+*.zip
+*.app
+*.apk
+*.aab
+*.ipa
+*.dmg
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE/editor files
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# C# / .NET generated files
+bin/
+obj/
+.vs/

@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://csq6cl3e2gfst"]
+
+[ext_resource type="Script" uid="uid://ce476p5hcvwtw" path="res://Scripts/TestHarness.gd" id="1_pq8q7"]
+[ext_resource type="Texture2D" uid="uid://d56b2251eqrf" path="res://Assets/Art/art_shit.png" id="1_pyidc"]
+
+[node name="Root" type="Node2D"]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_pyidc")
+
+[node name="TestHarness" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pq8q7")
