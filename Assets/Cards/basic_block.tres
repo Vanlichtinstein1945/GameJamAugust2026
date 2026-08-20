@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=4 format=3 uid="uid://ctmu58k3wg83w"]
+
+[ext_resource type="Script" uid="uid://beffj1auxsv2k" path="res://Scripts/CardData.gd" id="1_uewl3"]
+[ext_resource type="Script" uid="uid://cjg6sfvu1qnvt" path="res://Scripts/Effects/BuffEffect.gd" id="1_vnql0"]
+
+[sub_resource type="Resource" id="Resource_3xta4"]
+script = ExtResource("1_vnql0")
+metadata/_custom_type_script = "uid://cjg6sfvu1qnvt"
+
+[resource]
+script = ExtResource("1_uewl3")
+id = &"basic_block"
+display_name = "Basic Block"
+card_type = 1
+base_power = 0
+effect = SubResource("Resource_3xta4")
+metadata/_custom_type_script = "uid://beffj1auxsv2k"

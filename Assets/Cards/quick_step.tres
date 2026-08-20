@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=4 format=3 uid="uid://dqswi8p8gmwlx"]
+
+[ext_resource type="Script" uid="uid://detmj1nhla2fl" path="res://Scripts/Effects/ReorderTurnEffect.gd" id="1_nwyb2"]
+[ext_resource type="Script" uid="uid://beffj1auxsv2k" path="res://Scripts/CardData.gd" id="1_yu50m"]
+
+[sub_resource type="Resource" id="Resource_omd5p"]
+script = ExtResource("1_nwyb2")
+metadata/_custom_type_script = "uid://detmj1nhla2fl"
+
+[resource]
+script = ExtResource("1_yu50m")
+id = &"quick_step"
+display_name = "Quick Step"
+card_type = 2
+base_power = 0
+effect = SubResource("Resource_omd5p")
+metadata/_custom_type_script = "uid://beffj1auxsv2k"

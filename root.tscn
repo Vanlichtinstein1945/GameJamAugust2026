@@ -1,21 +1,14 @@
-[gd_scene load_steps=3 format=3 uid="uid://csq6cl3e2gfst"]
+[gd_scene load_steps=8 format=3 uid="uid://csq6cl3e2gfst"]
 
-[ext_resource type="Script" uid="uid://ce476p5hcvwtw" path="res://Scripts/TestHarness.gd" id="1_pq8q7"]
-[ext_resource type="Texture2D" uid="uid://d56b2251eqrf" path="res://Assets/Art/art_shit.png" id="1_pyidc"]
+[ext_resource type="Script" uid="uid://cjgo864o3gqyj" path="res://Scripts/GameController.gd" id="1_pq8q7"]
+[ext_resource type="Script" uid="uid://beffj1auxsv2k" path="res://Scripts/CardData.gd" id="2_l8v81"]
+[ext_resource type="Resource" uid="uid://depk7j0g1qmv6" path="res://Assets/Cards/basic_attack.tres" id="3_vyht1"]
+[ext_resource type="Resource" uid="uid://ctmu58k3wg83w" path="res://Assets/Cards/basic_block.tres" id="4_bf3um"]
+[ext_resource type="Resource" uid="uid://dqswi8p8gmwlx" path="res://Assets/Cards/quick_step.tres" id="5_huihk"]
+[ext_resource type="Resource" uid="uid://defkqqmuml8j7" path="res://Assets/Cards/goblin_claw.tres" id="6_tw3kd"]
+[ext_resource type="Texture2D" uid="uid://cn81bnjjdtajo" path="res://Assets/Art/Concept/gameplay.png" id="7_vyht1"]
 
-[node name="Root" type="Node2D"]
-
-[node name="TextureRect" type="TextureRect" parent="."]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = 1920.0
-offset_bottom = 1080.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("1_pyidc")
-
-[node name="TestHarness" type="Control" parent="."]
+[node name="Root" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,3 +16,85 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_pq8q7")
+player_deck_composition = Array[ExtResource("2_l8v81")]([ExtResource("3_vyht1"), ExtResource("3_vyht1"), ExtResource("3_vyht1"), ExtResource("3_vyht1"), ExtResource("4_bf3um"), ExtResource("4_bf3um"), ExtResource("4_bf3um"), ExtResource("4_bf3um"), ExtResource("5_huihk"), ExtResource("5_huihk")])
+enemy_deck_composition = Array[ExtResource("2_l8v81")]([ExtResource("6_tw3kd"), ExtResource("6_tw3kd"), ExtResource("6_tw3kd"), ExtResource("6_tw3kd"), ExtResource("6_tw3kd"), ExtResource("6_tw3kd")])
+
+[node name="TextureRect" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_vyht1")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+
+[node name="TopRow" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+
+[node name="InventoryButton" type="Button" parent="Margin/VBox/TopRow"]
+layout_mode = 2
+text = "Inv"
+
+[node name="QuickSlot1" type="Button" parent="Margin/VBox/TopRow"]
+layout_mode = 2
+text = "1"
+
+[node name="QuickSlot2" type="Button" parent="Margin/VBox/TopRow"]
+layout_mode = 2
+text = "2"
+
+[node name="QuickSlot3" type="Button" parent="Margin/VBox/TopRow"]
+layout_mode = 2
+text = "3"
+
+[node name="TurnOrderRow" type="HBoxContainer" parent="Margin/VBox/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="SettingsButton" type="Button" parent="Margin/VBox/TopRow"]
+layout_mode = 2
+text = "Settings"
+
+[node name="BattlefieldRow" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Spacer" type="Control" parent="Margin/VBox/BattlefieldRow"]
+layout_mode = 2
+
+[node name="EnemyRow" type="HBoxContainer" parent="Margin/VBox/BattlefieldRow"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+
+[node name="BottomRow" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+
+[node name="DeckLabel" type="Label" parent="Margin/VBox/BottomRow"]
+layout_mode = 2
+
+[node name="EnergyLabel" type="Label" parent="Margin/VBox/BottomRow"]
+layout_mode = 2
+
+[node name="HandBox" type="HBoxContainer" parent="Margin/VBox/BottomRow"]
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="DiscardLabel" type="Label" parent="Margin/VBox/BottomRow"]
+layout_mode = 2
+
+[node name="EndTurnButton" type="Button" parent="Margin/VBox/BottomRow"]
+layout_mode = 2
+text = "End Turn"

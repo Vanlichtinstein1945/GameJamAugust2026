@@ -9,7 +9,7 @@ metadata/_custom_type_script = "uid://c0w4mxpul5p2p"
 
 [resource]
 script = ExtResource("2_mpgtx")
-id = &"1"
-display_name = "Strike"
+id = &"basic_attack"
+display_name = "Basic Attack"
 effect = SubResource("Resource_cq6t4")
 metadata/_custom_type_script = "uid://beffj1auxsv2k"

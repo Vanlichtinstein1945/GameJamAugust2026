@@ -16,19 +16,14 @@ func start(p_combatants: Array[Combatant]) -> void:
 	combatants = p_combatants
 	for c in combatants:
 		c.defeated.connect(_on_combatant_defeated)
-	TurnManager.build_round(combatants)
+	TurnManager.start_combat(combatants)
 	_run_round()
 
 func _run_round() -> void:
 	while not _finished:
 		var who := TurnManager.advance()
 		if who == null:
-			TurnManager.build_round(get_by_faction(Combatant.Faction.PLAYER) \
-				+ get_by_faction(Combatant.Faction.ALLY) \
-				+ get_by_faction(Combatant.Faction.ENEMY))
-			continue
-		if who.hp <= 0:
-			continue
+			return
 		
 		if who.faction == Combatant.Faction.PLAYER:
 			who.tick_statuses_end_of_turn()
@@ -57,6 +52,7 @@ func _run_simple_ai_turn(who: Combatant) -> void:
 	await get_tree().create_timer(0.4).timeout
 
 func _on_combatant_defeated(who: Combatant) -> void:
+	TurnManager.remove_combatant(who)
 	log_message.emit("%s is defeated." % who.display_name)
 	_check_win_loss()
 
